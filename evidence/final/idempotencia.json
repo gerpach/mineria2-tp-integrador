@@ -26,8 +26,8 @@
     },
     {
       "tabla": "bronze/usage_events",
-      "antes_de_reejecutar": 33840,
-      "despues_de_reejecutar": 33840,
+      "antes_de_reejecutar": 43200,
+      "despues_de_reejecutar": 43200,
       "diferencia": 0
     },
     {
@@ -38,8 +38,8 @@
     },
     {
       "tabla": "silver/usage_events",
-      "antes_de_reejecutar": 32062,
-      "despues_de_reejecutar": 32062,
+      "antes_de_reejecutar": 40956,
+      "despues_de_reejecutar": 40956,
       "diferencia": 0
     },
     {
@@ -56,14 +56,14 @@
     },
     {
       "tabla": "quarantine/usage_events",
-      "antes_de_reejecutar": 1778,
-      "despues_de_reejecutar": 1778,
+      "antes_de_reejecutar": 2244,
+      "despues_de_reejecutar": 2244,
       "diferencia": 0
     },
     {
       "tabla": "gold/org_daily_usage_by_service",
-      "antes_de_reejecutar": 10907,
-      "despues_de_reejecutar": 10907,
+      "antes_de_reejecutar": 11050,
+      "despues_de_reejecutar": 11050,
       "diferencia": 0
     },
     {
@@ -86,26 +86,26 @@
     },
     {
       "tabla": "gold/genai_tokens_by_org_date",
-      "antes_de_reejecutar": 1108,
-      "despues_de_reejecutar": 1108,
+      "antes_de_reejecutar": 1131,
+      "despues_de_reejecutar": 1131,
       "diferencia": 0
     },
     {
       "tabla": "gold/cost_anomaly_mart",
-      "antes_de_reejecutar": 168,
-      "despues_de_reejecutar": 168,
+      "antes_de_reejecutar": 123,
+      "despues_de_reejecutar": 123,
       "diferencia": 0
     },
     {
       "tabla": "gold: suma daily_cost_usd",
-      "antes_de_reejecutar": 110405.3009,
-      "despues_de_reejecutar": 110405.3009,
+      "antes_de_reejecutar": 141241.4284,
+      "despues_de_reejecutar": 141241.4284,
       "diferencia": 0.0
     },
     {
       "tabla": "cassandra org_daily_usage_by_service (COUNT)",
-      "antes_de_reejecutar": 10907,
-      "despues_de_reejecutar": 10907,
+      "antes_de_reejecutar": 11050,
+      "despues_de_reejecutar": 11050,
       "diferencia": 0
     },
     {
@@ -122,18 +122,18 @@
     },
     {
       "tabla": "cassandra genai_tokens_by_org_date (COUNT)",
-      "antes_de_reejecutar": 1108,
-      "despues_de_reejecutar": 1108,
+      "antes_de_reejecutar": 1131,
+      "despues_de_reejecutar": 1131,
       "diferencia": 0
     },
     {
       "tabla": "cassandra cost_anomaly_mart (COUNT)",
-      "antes_de_reejecutar": 168,
-      "despues_de_reejecutar": 168,
+      "antes_de_reejecutar": 123,
+      "despues_de_reejecutar": 123,
       "diferencia": 0
     }
   ],
   "ok": true,
   "stream_rows_read_on_rerun": 0,
-  "cassandra_rows_reloaded": 12787
+  "cassandra_rows_reloaded": 12908
 }

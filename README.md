@@ -119,7 +119,7 @@ docker compose -f infra/docker-compose.yml down    # baja Cassandra
 
 ## Evidencias del MVP final
 
-> Generadas el 03/12 con 94 de los 120 archivos de eventos (33 840 eventos). **Antes de entregar, regenerar con los 120** (Quickstart 3.b + `python -m src.experiments.idempotencia`); los marts de revenue y tickets no dependen de los eventos.
+> Generadas con los datos completos (120 archivos, 43 200 eventos) y Cassandra 4.1 local: 40 956 eventos en Silver, 2 244 en quarantine, 11 050 filas en `org_daily_usage_by_service`, 123 anomalías, 240 meses de revenue, 364 días×severidad de tickets y 1 131 días con uso GenAI; re-ejecución con diferencia 0.
 
 | Archivo | Qué muestra |
 |---|---|

@@ -1,4 +1,4 @@
-# Resumen de corrida `20261203T194141Z`
+# Resumen de corrida `20261203T224629Z`
 
 - Landing: `datalake/landing` | watermark: `61 days` | maxFilesPerTrigger: 5 | coalesce: 1
 
@@ -10,20 +10,20 @@
 | bronze/users | datalake/bronze/users | 1 | 1 | 23.5 | 23.5 |
 | bronze/billing_monthly | datalake/bronze/billing_monthly | 1 | 1 | 12.0 | 12.0 |
 | bronze/resources | datalake/bronze/resources | 1 | 1 | 11.8 | 11.8 |
-| bronze/usage_events | datalake/bronze/usage_events | 1140 | 60 | 8348.1 | 7.3 |
+| bronze/usage_events | datalake/bronze/usage_events | 1440 | 60 | 10575.6 | 7.3 |
 | silver/customers_orgs | datalake/silver/customers_orgs | 1 | 1 | 7.2 | 7.2 |
 | silver/resources | datalake/silver/resources | 1 | 1 | 12.9 | 12.9 |
-| silver/usage_events | datalake/silver/usage_events | 60 | 60 | 2708.5 | 45.1 |
-| quarantine/usage_events | datalake/quarantine/usage_events | 8 | 2 | 188.8 | 23.6 |
+| silver/usage_events | datalake/silver/usage_events | 60 | 60 | 3187.3 | 53.1 |
+| quarantine/usage_events | datalake/quarantine/usage_events | 8 | 2 | 215.5 | 26.9 |
 | bronze/support_tickets | datalake/bronze/support_tickets | 1 | 1 | 18.8 | 18.8 |
 | silver/billing_monthly | datalake/silver/billing_monthly | 1 | 1 | 22.9 | 22.9 |
 | silver/support_tickets | datalake/silver/support_tickets | 1 | 1 | 22.4 | 22.4 |
-| gold/org_daily_usage_by_service | datalake/gold/org_daily_usage_by_service | 60 | 60 | 868.9 | 14.5 |
+| gold/org_daily_usage_by_service | datalake/gold/org_daily_usage_by_service | 60 | 60 | 895.1 | 14.9 |
 | gold/revenue_by_org_month | datalake/gold/revenue_by_org_month | 1 | 1 | 12.6 | 12.6 |
 | gold/tickets_by_org_date | datalake/gold/tickets_by_org_date | 1 | 1 | 7.9 | 7.9 |
 | gold/tickets_by_severity_date | datalake/gold/tickets_by_severity_date | 1 | 1 | 5.7 | 5.7 |
-| gold/genai_tokens_by_org_date | datalake/gold/genai_tokens_by_org_date | 1 | 1 | 23.3 | 23.3 |
-| gold/cost_anomaly_mart | datalake/gold/cost_anomaly_mart | 1 | 1 | 10.7 | 10.7 |
+| gold/genai_tokens_by_org_date | datalake/gold/genai_tokens_by_org_date | 1 | 1 | 25.3 | 25.3 |
+| gold/cost_anomaly_mart | datalake/gold/cost_anomaly_mart | 1 | 1 | 9.6 | 9.6 |
 
 ## Conteos por etapa
 
@@ -65,43 +65,43 @@
     "duplicates_removed": 0,
     "path": "datalake/bronze/support_tickets"
   },
-  "seconds": 8.8
+  "seconds": 10.4
 }
 ```
 
 ### bronze_stream
 ```json
 {
-  "micro_batches": 19,
-  "input_rows_this_run": 33840,
+  "micro_batches": 24,
+  "input_rows_this_run": 43200,
   "dropped_by_watermark": 0,
-  "bronze_rows_total": 33840,
+  "bronze_rows_total": 43200,
   "path": "datalake/bronze/usage_events",
   "checkpoint": "datalake/_checkpoints/bronze_usage_events",
-  "seconds": 27.0
+  "seconds": 31.1
 }
 ```
 
 ### silver
 ```json
 {
-  "bronze_rows": 33840,
+  "bronze_rows": 43200,
   "duplicates_removed": 0,
-  "silver_rows": 32062,
-  "quarantine_rows": 1778,
+  "silver_rows": 40956,
+  "quarantine_rows": 2244,
   "quarantine_by_rule": {
-    "Q3_unit_null_with_value": 1609,
-    "Q2_cost_below_min": 169
+    "Q3_unit_null_with_value": 2033,
+    "Q2_cost_below_min": 211
   },
   "flags": {
     "flag_value_cast_failed": 0,
-    "flag_cost_spike": 34,
-    "flag_event_before_resource": 5510,
+    "flag_cost_spike": 46,
+    "flag_event_before_resource": 7006,
     "flag_genai_tokens_out_of_rule": 0
   },
   "schema_versions": {
-    "2": 24045,
-    "1": 8017
+    "2": 30755,
+    "1": 10201
   },
   "path": "datalake/silver/usage_events",
   "quarantine_path": "datalake/quarantine/usage_events",
@@ -119,18 +119,18 @@
       "is_open": 240
     }
   },
-  "seconds": 15.4
+  "seconds": 19.4
 }
 ```
 
 ### gold
 ```json
 {
-  "rows": 10907,
-  "distinct_grain_keys": 10907,
-  "anomalies": 168,
+  "rows": 11050,
+  "distinct_grain_keys": 11050,
+  "anomalies": 123,
   "path": "datalake/gold/org_daily_usage_by_service",
-  "cost_total_usd": 110405.3,
+  "cost_total_usd": 141241.43,
   "marts": {
     "revenue_by_org_month": {
       "rows": 240,
@@ -145,15 +145,15 @@
       "path": "datalake/gold/tickets_by_severity_date"
     },
     "genai_tokens_by_org_date": {
-      "rows": 1108,
+      "rows": 1131,
       "path": "datalake/gold/genai_tokens_by_org_date"
     },
     "cost_anomaly_mart": {
-      "rows": 168,
+      "rows": 123,
       "path": "datalake/gold/cost_anomaly_mart"
     }
   },
-  "seconds": 6.3
+  "seconds": 6.7
 }
 ```
 
@@ -164,8 +164,8 @@
   "tables": {
     "org_daily_usage_by_service": {
       "rows_before": 0,
-      "rows_loaded": 10907,
-      "rows_after": 10907
+      "rows_loaded": 11050,
+      "rows_after": 11050
     },
     "tickets_by_severity_date": {
       "rows_before": 0,
@@ -179,18 +179,18 @@
     },
     "genai_tokens_by_org_date": {
       "rows_before": 0,
-      "rows_loaded": 1108,
-      "rows_after": 1108
+      "rows_loaded": 1131,
+      "rows_after": 1131
     },
     "cost_anomaly_mart": {
       "rows_before": 0,
-      "rows_loaded": 168,
-      "rows_after": 168
+      "rows_loaded": 123,
+      "rows_after": 123
     }
   },
   "rows_before": 0,
-  "rows_loaded": 12787,
-  "rows_after": 12787,
-  "seconds": 5.2
+  "rows_loaded": 12908,
+  "rows_after": 12908,
+  "seconds": 7.3
 }
 ```
