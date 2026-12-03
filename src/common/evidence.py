@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .config import ROOT
 
-EVIDENCE_DIR = ROOT / "evidence" / "entrega2"
+EVIDENCE_DIR = ROOT / "evidence" / "final"   # evidence/entrega2 queda como historial de E2
 
 
 def dir_stats(path: str) -> dict:

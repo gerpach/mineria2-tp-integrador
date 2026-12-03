@@ -1,5 +1,5 @@
 """Demostración de idempotencia: corre el pipeline completo dos veces seguidas y compara conteos
-antes/después en cada capa y en Cassandra. Escribe evidence/entrega2/idempotencia.md.
+antes/después en cada capa y en Cassandra. Escribe evidence/final/idempotencia.md.
 
 Uso: python -m src.experiments.idempotencia            (agregar --skip-serving si no hay Cassandra)
 """
@@ -15,7 +15,10 @@ from ..common.spark import get_spark
 from ..pipeline import STEPS, run_steps
 
 TABLES = ["bronze/customers_orgs", "bronze/users", "bronze/billing_monthly", "bronze/resources",
-          "bronze/usage_events", "silver/usage_events", "quarantine/usage_events", "gold/org_daily_usage_by_service"]
+          "bronze/usage_events", "bronze/support_tickets", "silver/usage_events", "silver/billing_monthly",
+          "silver/support_tickets", "quarantine/usage_events", "gold/org_daily_usage_by_service",
+          "gold/revenue_by_org_month", "gold/tickets_by_org_date", "gold/tickets_by_severity_date",
+          "gold/genai_tokens_by_org_date", "gold/cost_anomaly_mart"]
 
 
 def snapshot(spark, cfg) -> dict:
@@ -51,8 +54,9 @@ def main(argv=None) -> int:
              "diferencia": round(after[k] - before[k], 4)} for k in before]
     cass = res.get("serving")
     if cass:
-        rows.append({"tabla": "cassandra org_daily_usage_by_service (COUNT)", "antes_de_reejecutar": cass["rows_before"],
-                     "despues_de_reejecutar": cass["rows_after"], "diferencia": cass["rows_after"] - cass["rows_before"]})
+        for t, v in cass["tables"].items():
+            rows.append({"tabla": f"cassandra {t} (COUNT)", "antes_de_reejecutar": v["rows_before"],
+                         "despues_de_reejecutar": v["rows_after"], "diferencia": v["rows_after"] - v["rows_before"]})
     stream = res["bronze_stream"]
     ok = all(r["diferencia"] == 0 for r in rows)
     write_json("idempotencia.json", {"rows": rows, "ok": ok, "stream_rows_read_on_rerun": stream["input_rows_this_run"],

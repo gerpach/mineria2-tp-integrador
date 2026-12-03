@@ -2,7 +2,7 @@
 
 Arma entradas chicas y conocidas a partir de eventos reales de Landing (sin modificar Landing),
 las procesa con la MISMA función de streaming del pipeline (bronze_stream.build_stream) y compara
-lo esperado con lo obtenido. Escribe evidence/entrega2/experimentos.md.
+lo esperado con lo obtenido. Escribe evidence/final/experimentos.md.
 
 Uso: python -m src.experiments.dedup_late_data
 """

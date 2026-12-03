@@ -1,0 +1,139 @@
+{
+  "rows": [
+    {
+      "tabla": "bronze/customers_orgs",
+      "antes_de_reejecutar": 80,
+      "despues_de_reejecutar": 80,
+      "diferencia": 0
+    },
+    {
+      "tabla": "bronze/users",
+      "antes_de_reejecutar": 800,
+      "despues_de_reejecutar": 800,
+      "diferencia": 0
+    },
+    {
+      "tabla": "bronze/billing_monthly",
+      "antes_de_reejecutar": 240,
+      "despues_de_reejecutar": 240,
+      "diferencia": 0
+    },
+    {
+      "tabla": "bronze/resources",
+      "antes_de_reejecutar": 400,
+      "despues_de_reejecutar": 400,
+      "diferencia": 0
+    },
+    {
+      "tabla": "bronze/usage_events",
+      "antes_de_reejecutar": 33840,
+      "despues_de_reejecutar": 33840,
+      "diferencia": 0
+    },
+    {
+      "tabla": "bronze/support_tickets",
+      "antes_de_reejecutar": 1000,
+      "despues_de_reejecutar": 1000,
+      "diferencia": 0
+    },
+    {
+      "tabla": "silver/usage_events",
+      "antes_de_reejecutar": 32062,
+      "despues_de_reejecutar": 32062,
+      "diferencia": 0
+    },
+    {
+      "tabla": "silver/billing_monthly",
+      "antes_de_reejecutar": 240,
+      "despues_de_reejecutar": 240,
+      "diferencia": 0
+    },
+    {
+      "tabla": "silver/support_tickets",
+      "antes_de_reejecutar": 1000,
+      "despues_de_reejecutar": 1000,
+      "diferencia": 0
+    },
+    {
+      "tabla": "quarantine/usage_events",
+      "antes_de_reejecutar": 1778,
+      "despues_de_reejecutar": 1778,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/org_daily_usage_by_service",
+      "antes_de_reejecutar": 10907,
+      "despues_de_reejecutar": 10907,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/revenue_by_org_month",
+      "antes_de_reejecutar": 240,
+      "despues_de_reejecutar": 240,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/tickets_by_org_date",
+      "antes_de_reejecutar": 984,
+      "despues_de_reejecutar": 984,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/tickets_by_severity_date",
+      "antes_de_reejecutar": 364,
+      "despues_de_reejecutar": 364,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/genai_tokens_by_org_date",
+      "antes_de_reejecutar": 1108,
+      "despues_de_reejecutar": 1108,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold/cost_anomaly_mart",
+      "antes_de_reejecutar": 168,
+      "despues_de_reejecutar": 168,
+      "diferencia": 0
+    },
+    {
+      "tabla": "gold: suma daily_cost_usd",
+      "antes_de_reejecutar": 110405.3009,
+      "despues_de_reejecutar": 110405.3009,
+      "diferencia": 0.0
+    },
+    {
+      "tabla": "cassandra org_daily_usage_by_service (COUNT)",
+      "antes_de_reejecutar": 10907,
+      "despues_de_reejecutar": 10907,
+      "diferencia": 0
+    },
+    {
+      "tabla": "cassandra tickets_by_severity_date (COUNT)",
+      "antes_de_reejecutar": 364,
+      "despues_de_reejecutar": 364,
+      "diferencia": 0
+    },
+    {
+      "tabla": "cassandra revenue_by_org_month (COUNT)",
+      "antes_de_reejecutar": 240,
+      "despues_de_reejecutar": 240,
+      "diferencia": 0
+    },
+    {
+      "tabla": "cassandra genai_tokens_by_org_date (COUNT)",
+      "antes_de_reejecutar": 1108,
+      "despues_de_reejecutar": 1108,
+      "diferencia": 0
+    },
+    {
+      "tabla": "cassandra cost_anomaly_mart (COUNT)",
+      "antes_de_reejecutar": 168,
+      "despues_de_reejecutar": 168,
+      "diferencia": 0
+    }
+  ],
+  "ok": true,
+  "stream_rows_read_on_rerun": 0,
+  "cassandra_rows_reloaded": 12787
+}

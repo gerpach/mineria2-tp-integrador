@@ -47,7 +47,7 @@ Columnas tomadas del perfil real de los CSV. Esquema de `usage_events_stream` ob
 
 | Tabla | Partición | Columnas | Nota |
 |---|---|---|---|
-| bronze/customers_orgs, users, billing_monthly, resources | `ingest_date` | columnas de Landing con el tipo de arriba + `_corrupt_record`, `source_file`, `ingest_ts`, `pipeline_run_id` | dedupe por clave natural; una foto por día |
+| bronze/customers_orgs, users, billing_monthly, resources, support_tickets | `ingest_date` | columnas de Landing con el tipo de arriba + `_corrupt_record`, `source_file`, `ingest_ts`, `pipeline_run_id` | dedupe por clave natural; una foto por día |
 | bronze/usage_events | `event_date` | columnas del evento (`timestamp` → `event_ts`; `value` como **string**) + `_corrupt_record`, `source_file`, `ingest_ts`, `pipeline_run_id` | `value` se castea en Silver (Q4) |
 
 ## Silver (Parquet)
@@ -67,6 +67,8 @@ Columnas tomadas del perfil real de los CSV. Esquema de `usage_events_stream` ob
 | | source_file, ingest_ts, pipeline_run_id, silver_run_id | — | linaje |
 | silver/customers_orgs | columnas del maestro + `flag_nps_out_of_range` | — | `nps_score` fuera de [-100, 100] → NULL |
 | silver/resources | columnas del maestro + `tags` (array<string>) | — | `tags_json` parseado |
+| silver/billing_monthly | columnas del maestro + `subtotal_usd`, `credits_usd`, `taxes_usd`, `net_revenue_usd`, `total_billed_usd`, `flag_credits_null`, `flag_negative_subtotal`, `flag_fx_missing` | — | importes × `exchange_rate_to_usd` (D21); `credits` nulo = 0 (D4) |
+| silver/support_tickets | columnas del maestro + `ticket_date`, `is_open`, `resolution_days`, `flag_csat_out_of_range`, `flag_resolved_before_created` | — | `csat` fuera de [1, 5] → NULL (D22) |
 | quarantine/usage_events | columnas del evento + `quarantine_reasons` (array), `rule_id`, `quarantine_run_id` | — | partición `rule_id` |
 
 ## Gold: `org_daily_usage_by_service` (grano `org_id, usage_date, service`)
@@ -84,6 +86,30 @@ Columnas tomadas del perfil real de los CSV. Esquema de `usage_events_stream` ob
 | org_name, industry, plan_tier | string | contexto |
 | gold_run_id | string | linaje |
 
-## Cassandra: `cloud_analytics.org_daily_usage_by_service`
+## Gold: marts del MVP final
+
+| Mart (dominio) | Grano | Columnas |
+|---|---|---|
+| `revenue_by_org_month` (FinOps) | `org_id, month` | subtotal_usd, credits_usd, taxes_usd, net_revenue_usd (= subtotal − créditos), total_billed_usd (= neto + impuestos), invoices, currencies, avg_fx_to_usd, flag_credits_null, flag_negative_subtotal |
+| `cost_anomaly_mart` (FinOps) | `org_id, usage_date, service` | daily_cost_usd, cost_median_org_service, cost_robust_z, cost_vs_median (costo / mediana), direction (alza/baja), spike_events, events_count, org_name, industry, plan_tier. Solo filas con `is_cost_anomaly` |
+| `tickets_by_org_date` (Soporte) | `org_id, ticket_date, severity` | tickets, sla_breached, sla_breach_rate, avg_csat, csat_responses, open_tickets |
+| `tickets_by_severity_date` (Soporte, serving de la consulta 3) | `severity, ticket_date` | las mismas métricas + orgs_affected |
+| `genai_tokens_by_org_date` (Producto/GenAI) | `org_id, usage_date` | genai_tokens, genai_cost_usd, genai_requests, cost_per_1k_tokens_usd, org_name |
+
+Todos llevan `gold_run_id` (linaje).
+
+## Cassandra: tablas por consulta (D7)
+
+| Tabla | PRIMARY KEY | Consulta |
+|---|---|---|
+| `org_daily_usage_by_service` | `((org_id, service), usage_date)` DESC | 1 y 2 |
+| `tickets_by_severity_date` | `((severity), ticket_date)` DESC | 3 |
+| `revenue_by_org_month` | `((org_id), month)` DESC | 4 |
+| `genai_tokens_by_org_date` | `((org_id), usage_date)` DESC | 5 |
+| `cost_anomaly_mart` | `((org_id), usage_date, service)` | 6 (apoyo) |
+
+Columnas = las del mart Gold correspondiente. Ver `cql/01_schema.cql`.
+
+### `cloud_analytics.org_daily_usage_by_service`
 
 Mismas columnas que Gold (sin `cost_median_org_service`). `PRIMARY KEY ((org_id, service), usage_date)`, `CLUSTERING ORDER BY (usage_date DESC)`. Ver `cql/01_schema.cql`.

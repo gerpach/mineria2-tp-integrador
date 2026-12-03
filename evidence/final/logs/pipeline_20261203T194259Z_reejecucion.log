@@ -1,0 +1,33 @@
+2026-12-03 19:42:59,709 INFO [tp] === etapa bronze_batch ===
+2026-12-03 19:43:01,233 INFO [tp.bronze_batch] bronze/customers_orgs: landing=80 corruptas=0 bronze=80
+2026-12-03 19:43:02,039 INFO [tp.bronze_batch] bronze/users: landing=800 corruptas=0 bronze=800
+2026-12-03 19:43:02,726 INFO [tp.bronze_batch] bronze/billing_monthly: landing=240 corruptas=0 bronze=240
+2026-12-03 19:43:03,364 INFO [tp.bronze_batch] bronze/resources: landing=400 corruptas=0 bronze=400
+2026-12-03 19:43:04,036 INFO [tp.bronze_batch] bronze/support_tickets: landing=1000 corruptas=0 bronze=1000
+2026-12-03 19:43:04,036 INFO [tp] === etapa bronze_stream ===
+2026-12-03 19:43:04,036 INFO [tp.bronze_stream] streaming desde datalake/landing/usage_events_stream | watermark=61 days | maxFilesPerTrigger=5
+2026-12-03 19:43:04,350 INFO [tp.bronze_stream] micro-lote {"batch_id": 19, "input_rows": 0, "rows_dropped_by_watermark": 0, "state_rows": 0, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:43:05,316 INFO [tp.bronze_stream] bronze/usage_events: leídas en esta corrida=0 micro-lotes=1 total en bronze=33840
+2026-12-03 19:43:05,317 INFO [tp] === etapa silver ===
+2026-12-03 19:43:07,557 INFO [tp.silver] silver maestros: {'billing_monthly': {'rows': 240, 'flag_credits_null': 137, 'flag_negative_subtotal': 13, 'flag_fx_missing': 0}, 'support_tickets': {'rows': 1000, 'flag_csat_out_of_range': 40, 'flag_resolved_before_created': 0, 'is_open': 240}}
+2026-12-03 19:43:21,146 INFO [tp.silver] silver/usage_events=32062 quarantine=1778 por regla={'Q3_unit_null_with_value': 1609, 'Q2_cost_below_min': 169} duplicados=0
+2026-12-03 19:43:21,147 INFO [tp] === etapa gold ===
+2026-12-03 19:43:24,972 INFO [tp.gold] gold/org_daily_usage_by_service filas=10907 claves únicas=10907 anomalías=168
+2026-12-03 19:43:26,520 INFO [tp.gold] gold/revenue_by_org_month filas=240
+2026-12-03 19:43:26,888 INFO [tp.gold] gold/tickets_by_org_date filas=984
+2026-12-03 19:43:27,356 INFO [tp.gold] gold/tickets_by_severity_date filas=364
+2026-12-03 19:43:27,831 INFO [tp.gold] gold/genai_tokens_by_org_date filas=1108
+2026-12-03 19:43:28,145 INFO [tp.gold] gold/cost_anomaly_mart filas=168
+2026-12-03 19:43:28,277 INFO [tp] === etapa serving ===
+2026-12-03 19:43:31,611 INFO [tp.serving] cassandra cloud_analytics.org_daily_usage_by_service: antes=10907 cargadas=10907 después=10907
+2026-12-03 19:43:31,882 INFO [tp.serving] cassandra cloud_analytics.tickets_by_severity_date: antes=364 cargadas=364 después=364
+2026-12-03 19:43:32,081 INFO [tp.serving] cassandra cloud_analytics.revenue_by_org_month: antes=240 cargadas=240 después=240
+2026-12-03 19:43:32,377 INFO [tp.serving] cassandra cloud_analytics.genai_tokens_by_org_date: antes=1108 cargadas=1108 después=1108
+2026-12-03 19:43:32,546 INFO [tp.serving] cassandra cloud_analytics.cost_anomaly_mart: antes=168 cargadas=168 después=168
+2026-12-03 19:43:33,729 INFO [tp.serving] Consulta 1: costos y requests diarios por org y servicio en un rango -> 7 filas
+2026-12-03 19:43:33,740 INFO [tp.serving] Consulta 2: Top-N servicios por costo, últimos 14 días -> 6 filas
+2026-12-03 19:43:33,743 INFO [tp.serving] Consulta 3: tickets críticos y tasa de SLA breach por día, últimos 30 días -> 15 filas
+2026-12-03 19:43:33,744 INFO [tp.serving] Consulta 4: revenue mensual con créditos e impuestos, en USD -> 3 filas
+2026-12-03 19:43:33,746 INFO [tp.serving] Consulta 5: tokens GenAI y costo estimado por día -> 14 filas
+2026-12-03 19:43:33,748 INFO [tp.serving] Consulta 6 (apoyo): anomalías de costo de la organización -> 6 filas
+2026-12-03 19:43:36,943 INFO [tp] idempotencia ok=True
