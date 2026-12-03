@@ -4,28 +4,28 @@ Método (D6): por cada `(org_id, service)` se calcula la mediana y el MAD del co
 
 | métrica | valor |
 |---|---|
-| filas del mart (org, día, servicio) | 10907 |
-| filas con score (grupo con >= min_days y MAD > 0) | 10907 |
-| filas marcadas |robust_z| > 3.5 | 168 |
-| tasa de anomalías | 1.54% |
-| filas que contienen al menos un spike de costo | 34 |
-| spikes detectados (cobertura sobre pseudo-etiqueta) | 34 de 34 (100%) |
-| anomalías que contienen un spike (precisión sobre pseudo-etiqueta) | 34 de 168 (20%) |
+| filas del mart (org, día, servicio) | 11050 |
+| filas con score (grupo con >= min_days y MAD > 0) | 11050 |
+| filas marcadas |robust_z| > 3.5 | 123 |
+| tasa de anomalías | 1.11% |
+| filas que contienen al menos un spike de costo | 46 |
+| spikes detectados (cobertura sobre pseudo-etiqueta) | 46 de 46 (100%) |
+| anomalías que contienen un spike (precisión sobre pseudo-etiqueta) | 46 de 123 (37%) |
 
 ## Top 10 anomalías por score
 
 | org_id | usage_date | service | daily_cost_usd | cost_median_org_service | cost_robust_z | spike_events |
 |---|---|---|---|---|---|---|
-| org_okep7y6w | 2025-07-03 | compute | 201.8615 | 10.1592 | 49.834 | 1 |
-| org_x7eedtjv | 2025-08-23 | compute | 210.8079 | 10.412500000000001 | 41.971 | 1 |
-| org_d14ve92m | 2025-07-20 | analytics | 181.7988 | 8.3988 | 40.467 | 1 |
-| org_w3zp08j3 | 2025-07-05 | networking | 27.4203 | 1.3207499999999999 | 34.183 | 0 |
-| org_y9v86wzs | 2025-07-08 | networking | 20.3979 | 1.3179 | 34.046 | 0 |
-| org_w3zp08j3 | 2025-07-16 | networking | 26.4157 | 1.3207499999999999 | 32.867 | 0 |
-| org_5935a0l7 | 2025-07-09 | compute | 271.6195 | 16.1381 | 29.603 | 1 |
-| org_5935a0l7 | 2025-07-15 | compute | 264.4856 | 16.1381 | 28.776 | 1 |
-| org_i7p5tb94 | 2025-08-27 | storage | 57.745 | 3.38075 | 25.419 | 0 |
-| org_g8sbi4q2 | 2025-08-05 | database | 142.947 | 8.0045 | 23.653 | 1 |
+| org_x7eedtjv | 2025-07-09 | compute | 311.255 | 12.72345 | 41.845 | 1 |
+| org_okep7y6w | 2025-07-03 | compute | 202.646 | 11.1426 | 40.468 | 1 |
+| org_pht0hl9x | 2025-08-25 | analytics | 257.042 | 11.3187 | 38.675 | 1 |
+| org_w3zp08j3 | 2025-07-05 | networking | 27.4203 | 1.4849 | 38.388 | 0 |
+| org_okep7y6w | 2025-08-07 | compute | 191.8968 | 11.1426 | 38.196 | 1 |
+| org_w3zp08j3 | 2025-07-16 | networking | 26.4157 | 1.4849 | 36.901 | 0 |
+| org_ujv6oh9s | 2025-07-19 | database | 142.7731 | 7.54265 | 32.564 | 1 |
+| org_tvhhpbmy | 2025-07-10 | compute | 204.9628 | 10.4238 | 31.564 | 1 |
+| org_d14ve92m | 2025-07-20 | analytics | 181.7988 | 10.3891 | 29.725 | 1 |
+| org_874frhoc | 2025-07-17 | networking | 27.651 | 1.708 | 28.852 | 0 |
 
 ## Limitaciones
 
