@@ -61,8 +61,13 @@ def write_run_summary(cfg: dict, run_id: str, results: dict):
         ("silver/resources", lake_path(cfg, "silver", "resources")),
         ("silver/usage_events", lake_path(cfg, "silver", "usage_events")),
         ("quarantine/usage_events", lake_path(cfg, "quarantine", "usage_events")),
+        ("bronze/support_tickets", lake_path(cfg, "bronze", "support_tickets")),
+        ("silver/billing_monthly", lake_path(cfg, "silver", "billing_monthly")),
+        ("silver/support_tickets", lake_path(cfg, "silver", "support_tickets")),
         ("gold/org_daily_usage_by_service", lake_path(cfg, "gold", "org_daily_usage_by_service")),
-    ]
+    ] + [(f"gold/{m}", lake_path(cfg, "gold", m)) for m in (
+        "revenue_by_org_month", "tickets_by_org_date", "tickets_by_severity_date", "genai_tokens_by_org_date",
+        "cost_anomaly_mart")]
     rows = [{"tabla": n, "ruta": rel(p), **dir_stats(p)} for n, p in tables]
     write_json(f"run_{run_id}.json", {"run_id": run_id, "landing": rel(cfg["paths"]["landing_dir"]),
                                      "watermark": cfg["streaming"]["watermark"], "results": results, "storage": rows})
@@ -110,10 +115,10 @@ def main(argv=None) -> int:
 
 def write_queries_evidence(serving: dict):
     md = ["# Consultas CQL sobre Cassandra\n",
-          f"Tabla `{serving['keyspace']}.{serving['table']}`: filas antes de la carga {serving['rows_before']}, "
-          f"cargadas {serving['rows_loaded']}, después {serving['rows_after']}.\n"]
+          f"Keyspace `{serving['keyspace']}`. Carga por tabla (INSERT = upsert por clave primaria):\n",
+          md_table([{"tabla": t, **v} for t, v in serving["tables"].items()])]
     for q in serving["queries"]:
-        md += [f"## {q['name']}\n", f"```sql\n{q['cql']};\n```\n", f"Parámetros: `{q['params']}`\n", md_table(q["rows"])]
+        md += [f"## {q['name']}\n", f"```sql\n{q['cql']};\n```\n", f"Parámetros: `{ {k: str(v) for k, v in q['params'].items()} }`\n", md_table(q["rows"])]
     (EVIDENCE_DIR / "cassandra_queries.md").write_text("\n".join(md), encoding="utf-8")
 
 

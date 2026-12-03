@@ -1,20 +1,20 @@
 # Backlog priorizado para el MVP final (09/12/2026)
 
-Estado al 18/11/2026. Prioridades según la consigna 6.2 (obligatorio / deseable / fuera de alcance).
+Estado al 18/11/2026, actualizado el 03/12/2026 (columna Estado). Prioridades según la consigna 6.2 (obligatorio / deseable / fuera de alcance).
 
 ## Obligatorio (consigna 7.2 a 7.6)
 
-| # | Ítem | Criterio de terminado |
-|---|---|---|
-| O1 | Mart `revenue_by_org_month` (billing → USD con créditos, impuestos y FX; aplica D4 y D5) + tabla Cassandra | Consulta 4 responde desde Cassandra |
-| O2 | Mart `tickets_by_org_date` (Silver de `support_tickets`, CSAT fuera de rango → NULL + flag) + tabla | Consulta 3: tickets críticos y SLA breach por día, últimos 30 días |
-| O3 | Mart `genai_tokens_by_org_date` + tabla | Consulta 5: tokens y costo estimado por día |
-| O4 | Mart `cost_anomaly_mart` con contexto (ya existe el score en Gold) | Tabla consultable por org y fecha |
-| O5 | Consulta 2 en tabla propia si el `IN` + `GROUP BY` resulta limitado en AstraDB | Top-N sin agregación en cliente pesada |
-| O6 | Correr el serving por driver CQL + secure connect bundle desde Colab contra AstraDB (en E2 la carga a Astra se hizo por Data API, D19) | Log de `serving.py` en modo astra |
-| O7 | Validar el Quickstart desde un entorno limpio (Colab y una PC) | Checklist ejecutado por otro integrante |
-| O8 | Presentación ejecutiva, video y guion de defensa | Artefactos entregados |
-| O9 | Completar responsables en `docs/GOBIERNO.md` y roles en el README | Tabla sin "a definir" |
+| # | Ítem | Criterio de terminado | Estado (03/12) |
+|---|---|---|---|
+| O1 | Mart `revenue_by_org_month` (billing → USD con créditos, impuestos y FX; aplica D4 y D5) + tabla Cassandra | Consulta 4 responde desde Cassandra | Hecho: `gold/revenue_by_org_month` + tabla (D4, D5, D21) |
+| O2 | Mart `tickets_by_org_date` (Silver de `support_tickets`, CSAT fuera de rango → NULL + flag) + tabla | Consulta 3: tickets críticos y SLA breach por día, últimos 30 días | Hecho: `gold/tickets_by_org_date` + `tickets_by_severity_date` (D20, D22) |
+| O3 | Mart `genai_tokens_by_org_date` + tabla | Consulta 5: tokens y costo estimado por día | Hecho: `gold/genai_tokens_by_org_date` + tabla (D23) |
+| O4 | Mart `cost_anomaly_mart` con contexto (ya existe el score en Gold) | Tabla consultable por org y fecha | Hecho: `gold/cost_anomaly_mart` + tabla (consulta 6) |
+| O5 | Consulta 2 en tabla propia si el `IN` + `GROUP BY` resulta limitado en AstraDB | Top-N sin agregación en cliente pesada | No hizo falta: el `IN` + `GROUP BY` funciona en Cassandra local y en AstraDB |
+| O6 | Correr el serving por driver CQL + secure connect bundle desde Colab contra AstraDB (en E2 la carga a Astra se hizo por Data API, D19) | Log de `serving.py` en modo astra | Pendiente: correr `serving.py` en modo astra (o `serving_astra_api.py`) con las credenciales del equipo |
+| O7 | Validar el Quickstart desde un entorno limpio (Colab y una PC) | Checklist ejecutado por otro integrante | Pendiente: otro integrante sigue el Quickstart |
+| O8 | Presentación ejecutiva, video y guion de defensa | Artefactos entregados | En curso: presentación y guion armados; falta grabar |
+| O9 | Completar responsables en `docs/GOBIERNO.md` y roles en el README | Tabla sin "a definir" | Pendiente: el equipo confirma la tabla de responsables |
 
 ## Deseable
 

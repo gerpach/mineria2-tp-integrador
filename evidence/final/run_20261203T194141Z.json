@@ -1,0 +1,875 @@
+{
+  "run_id": "20261203T194141Z",
+  "landing": "datalake/landing",
+  "watermark": "61 days",
+  "results": {
+    "bronze_batch": {
+      "customers_orgs": {
+        "landing_rows": 80,
+        "corrupt_rows": 0,
+        "bronze_rows": 80,
+        "duplicates_removed": 0,
+        "path": "datalake/bronze/customers_orgs"
+      },
+      "users": {
+        "landing_rows": 800,
+        "corrupt_rows": 0,
+        "bronze_rows": 800,
+        "duplicates_removed": 0,
+        "path": "datalake/bronze/users"
+      },
+      "billing_monthly": {
+        "landing_rows": 240,
+        "corrupt_rows": 0,
+        "bronze_rows": 240,
+        "duplicates_removed": 0,
+        "path": "datalake/bronze/billing_monthly"
+      },
+      "resources": {
+        "landing_rows": 400,
+        "corrupt_rows": 0,
+        "bronze_rows": 400,
+        "duplicates_removed": 0,
+        "path": "datalake/bronze/resources"
+      },
+      "support_tickets": {
+        "landing_rows": 1000,
+        "corrupt_rows": 0,
+        "bronze_rows": 1000,
+        "duplicates_removed": 0,
+        "path": "datalake/bronze/support_tickets"
+      },
+      "seconds": 8.8
+    },
+    "bronze_stream": {
+      "micro_batches": 19,
+      "input_rows_this_run": 33840,
+      "dropped_by_watermark": 0,
+      "bronze_rows_total": 33840,
+      "path": "datalake/bronze/usage_events",
+      "checkpoint": "datalake/_checkpoints/bronze_usage_events",
+      "progress": [
+        {
+          "batch_id": 0,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 1800,
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "batch_id": 1,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 3600,
+          "watermark": "2025-07-01T23:51:00.000Z"
+        },
+        {
+          "batch_id": 2,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 5400,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 3,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 7200,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 4,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 9000,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 5,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 10800,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 6,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 12600,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 7,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 14400,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 8,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 16200,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 9,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 18000,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 10,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 19800,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 11,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 21600,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 12,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 23400,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 13,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 25200,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 14,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 27000,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 15,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 28800,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 16,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 30600,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 17,
+          "input_rows": 1800,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 32400,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        },
+        {
+          "batch_id": 18,
+          "input_rows": 1440,
+          "rows_dropped_by_watermark": 0,
+          "state_rows": 33840,
+          "watermark": "2025-07-01T23:56:00.000Z"
+        }
+      ],
+      "seconds": 27.0
+    },
+    "silver": {
+      "bronze_rows": 33840,
+      "duplicates_removed": 0,
+      "silver_rows": 32062,
+      "quarantine_rows": 1778,
+      "quarantine_by_rule": {
+        "Q3_unit_null_with_value": 1609,
+        "Q2_cost_below_min": 169
+      },
+      "flags": {
+        "flag_value_cast_failed": 0,
+        "flag_cost_spike": 34,
+        "flag_event_before_resource": 5510,
+        "flag_genai_tokens_out_of_rule": 0
+      },
+      "schema_versions": {
+        "2": 24045,
+        "1": 8017
+      },
+      "path": "datalake/silver/usage_events",
+      "quarantine_path": "datalake/quarantine/usage_events",
+      "masters": {
+        "billing_monthly": {
+          "rows": 240,
+          "flag_credits_null": 137,
+          "flag_negative_subtotal": 13,
+          "flag_fx_missing": 0
+        },
+        "support_tickets": {
+          "rows": 1000,
+          "flag_csat_out_of_range": 40,
+          "flag_resolved_before_created": 0,
+          "is_open": 240
+        }
+      },
+      "seconds": 15.4
+    },
+    "gold": {
+      "rows": 10907,
+      "distinct_grain_keys": 10907,
+      "anomalies": 168,
+      "path": "datalake/gold/org_daily_usage_by_service",
+      "cost_total_usd": 110405.3,
+      "marts": {
+        "revenue_by_org_month": {
+          "rows": 240,
+          "path": "datalake/gold/revenue_by_org_month"
+        },
+        "tickets_by_org_date": {
+          "rows": 984,
+          "path": "datalake/gold/tickets_by_org_date"
+        },
+        "tickets_by_severity_date": {
+          "rows": 364,
+          "path": "datalake/gold/tickets_by_severity_date"
+        },
+        "genai_tokens_by_org_date": {
+          "rows": 1108,
+          "path": "datalake/gold/genai_tokens_by_org_date"
+        },
+        "cost_anomaly_mart": {
+          "rows": 168,
+          "path": "datalake/gold/cost_anomaly_mart"
+        }
+      },
+      "seconds": 6.3
+    },
+    "serving": {
+      "keyspace": "cloud_analytics",
+      "tables": {
+        "org_daily_usage_by_service": {
+          "rows_before": 0,
+          "rows_loaded": 10907,
+          "rows_after": 10907
+        },
+        "tickets_by_severity_date": {
+          "rows_before": 0,
+          "rows_loaded": 364,
+          "rows_after": 364
+        },
+        "revenue_by_org_month": {
+          "rows_before": 0,
+          "rows_loaded": 240,
+          "rows_after": 240
+        },
+        "genai_tokens_by_org_date": {
+          "rows_before": 0,
+          "rows_loaded": 1108,
+          "rows_after": 1108
+        },
+        "cost_anomaly_mart": {
+          "rows_before": 0,
+          "rows_loaded": 168,
+          "rows_after": 168
+        }
+      },
+      "rows_before": 0,
+      "rows_loaded": 12787,
+      "rows_after": 12787,
+      "queries": [
+        {
+          "name": "Consulta 1: costos y requests diarios por org y servicio en un rango",
+          "cql": "SELECT usage_date, daily_cost_usd, requests, cpu_hours, storage_gb_hours, is_cost_anomaly\nFROM cloud_analytics.org_daily_usage_by_service\nWHERE org_id = :org_id AND service = :service\n  AND usage_date >= :date_from AND usage_date <= :date_to",
+          "params": {
+            "org_id": "org_pbhsahxt",
+            "service": "genai",
+            "date_from": "2025-08-25",
+            "date_to": "2025-08-31"
+          },
+          "rows": [
+            {
+              "usage_date": "2025-08-31",
+              "daily_cost_usd": 24.7227,
+              "requests": 225.0,
+              "cpu_hours": null,
+              "storage_gb_hours": 7.3195,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-30",
+              "daily_cost_usd": 26.0125,
+              "requests": 219.0,
+              "cpu_hours": 1.0443,
+              "storage_gb_hours": 14.1327,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-29",
+              "daily_cost_usd": 16.3479,
+              "requests": 128.0,
+              "cpu_hours": null,
+              "storage_gb_hours": null,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-28",
+              "daily_cost_usd": 30.9271,
+              "requests": 239.0,
+              "cpu_hours": null,
+              "storage_gb_hours": 24.425,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-27",
+              "daily_cost_usd": 0.3645,
+              "requests": null,
+              "cpu_hours": 3.4663,
+              "storage_gb_hours": null,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-26",
+              "daily_cost_usd": 23.4376,
+              "requests": 212.0,
+              "cpu_hours": 5.3825,
+              "storage_gb_hours": 12.4057,
+              "is_cost_anomaly": false
+            },
+            {
+              "usage_date": "2025-08-25",
+              "daily_cost_usd": 50.7381,
+              "requests": 372.0,
+              "cpu_hours": 5.7724,
+              "storage_gb_hours": null,
+              "is_cost_anomaly": false
+            }
+          ]
+        },
+        {
+          "name": "Consulta 2: Top-N servicios por costo, últimos 14 días",
+          "cql": "SELECT service, SUM(daily_cost_usd) AS cost_14d_usd, SUM(requests) AS requests_14d\nFROM cloud_analytics.org_daily_usage_by_service\nWHERE org_id = :org_id\n  AND service IN ('analytics', 'compute', 'database', 'genai', 'networking', 'storage')\n  AND usage_date >= :date_from AND usage_date <= :date_to\nGROUP BY org_id, service",
+          "params": {
+            "org_id": "org_pbhsahxt",
+            "date_from": "2025-08-18",
+            "date_to": "2025-08-31"
+          },
+          "rows": [
+            {
+              "service": "genai",
+              "cost_14d_usd": 427.1866,
+              "requests_14d": 3354.0
+            },
+            {
+              "service": "compute",
+              "cost_14d_usd": 186.3794,
+              "requests_14d": 2278.0
+            },
+            {
+              "service": "database",
+              "cost_14d_usd": 66.1505,
+              "requests_14d": 1193.0
+            },
+            {
+              "service": "analytics",
+              "cost_14d_usd": 37.742,
+              "requests_14d": 502.0
+            },
+            {
+              "service": "networking",
+              "cost_14d_usd": 28.1249,
+              "requests_14d": 2676.0
+            },
+            {
+              "service": "storage",
+              "cost_14d_usd": 22.1293,
+              "requests_14d": 993.0
+            }
+          ]
+        },
+        {
+          "name": "Consulta 3: tickets críticos y tasa de SLA breach por día, últimos 30 días",
+          "cql": "SELECT ticket_date, tickets, sla_breached, sla_breach_rate, avg_csat, orgs_affected\nFROM cloud_analytics.tickets_by_severity_date\nWHERE severity = :severity AND ticket_date >= :date_from AND ticket_date <= :date_to",
+          "params": {
+            "severity": "critical",
+            "date_from": "2025-08-02",
+            "date_to": "2025-08-31"
+          },
+          "rows": [
+            {
+              "ticket_date": "2025-08-31",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": null,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-28",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 3.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-27",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 4.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-24",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": null,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-23",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 4.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-20",
+              "tickets": 2,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 4.5,
+              "orgs_affected": 2
+            },
+            {
+              "ticket_date": "2025-08-17",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 5.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-15",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 3.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-12",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 4.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-11",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 2.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-09",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": null,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-08",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 3.0,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-05",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": null,
+              "orgs_affected": 1
+            },
+            {
+              "ticket_date": "2025-08-04",
+              "tickets": 2,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": 2.5,
+              "orgs_affected": 2
+            },
+            {
+              "ticket_date": "2025-08-02",
+              "tickets": 1,
+              "sla_breached": 0,
+              "sla_breach_rate": 0.0,
+              "avg_csat": null,
+              "orgs_affected": 1
+            }
+          ]
+        },
+        {
+          "name": "Consulta 4: revenue mensual con créditos e impuestos, en USD",
+          "cql": "SELECT month, subtotal_usd, credits_usd, taxes_usd, net_revenue_usd, total_billed_usd, currencies, avg_fx_to_usd\nFROM cloud_analytics.revenue_by_org_month\nWHERE org_id = :org_id",
+          "params": {
+            "org_id": "org_pbhsahxt"
+          },
+          "rows": [
+            {
+              "month": "2025-08-01",
+              "subtotal_usd": 2116.2,
+              "credits_usd": 26.78,
+              "taxes_usd": 444.4,
+              "net_revenue_usd": 2089.42,
+              "total_billed_usd": 2533.82,
+              "currencies": "USD",
+              "avg_fx_to_usd": 1.03282
+            },
+            {
+              "month": "2025-07-01",
+              "subtotal_usd": 999.87,
+              "credits_usd": 0.0,
+              "taxes_usd": 209.98,
+              "net_revenue_usd": 999.87,
+              "total_billed_usd": 1209.85,
+              "currencies": "EUR",
+              "avg_fx_to_usd": 1.09929
+            },
+            {
+              "month": "2025-06-01",
+              "subtotal_usd": 0.77,
+              "credits_usd": 0.0,
+              "taxes_usd": 0.16,
+              "net_revenue_usd": 0.77,
+              "total_billed_usd": 0.93,
+              "currencies": "ARS",
+              "avg_fx_to_usd": 0.00147
+            }
+          ]
+        },
+        {
+          "name": "Consulta 5: tokens GenAI y costo estimado por día",
+          "cql": "SELECT usage_date, genai_tokens, genai_cost_usd, cost_per_1k_tokens_usd\nFROM cloud_analytics.genai_tokens_by_org_date\nWHERE org_id = :org_id AND usage_date >= :date_from AND usage_date <= :date_to",
+          "params": {
+            "org_id": "org_pbhsahxt",
+            "date_from": "2025-08-18",
+            "date_to": "2025-08-31"
+          },
+          "rows": [
+            {
+              "usage_date": "2025-08-31",
+              "genai_tokens": 2488,
+              "genai_cost_usd": 24.7227,
+              "cost_per_1k_tokens_usd": 9.936777
+            },
+            {
+              "usage_date": "2025-08-30",
+              "genai_tokens": 2997,
+              "genai_cost_usd": 26.0125,
+              "cost_per_1k_tokens_usd": 8.679513
+            },
+            {
+              "usage_date": "2025-08-29",
+              "genai_tokens": 193,
+              "genai_cost_usd": 16.3479,
+              "cost_per_1k_tokens_usd": 84.704145
+            },
+            {
+              "usage_date": "2025-08-28",
+              "genai_tokens": 2884,
+              "genai_cost_usd": 30.9271,
+              "cost_per_1k_tokens_usd": 10.723682
+            },
+            {
+              "usage_date": "2025-08-27",
+              "genai_tokens": 745,
+              "genai_cost_usd": 0.3645,
+              "cost_per_1k_tokens_usd": 0.489262
+            },
+            {
+              "usage_date": "2025-08-26",
+              "genai_tokens": 2940,
+              "genai_cost_usd": 23.4376,
+              "cost_per_1k_tokens_usd": 7.971973
+            },
+            {
+              "usage_date": "2025-08-25",
+              "genai_tokens": 4046,
+              "genai_cost_usd": 50.7381,
+              "cost_per_1k_tokens_usd": 12.540311
+            },
+            {
+              "usage_date": "2025-08-24",
+              "genai_tokens": 2601,
+              "genai_cost_usd": 19.2994,
+              "cost_per_1k_tokens_usd": 7.419992
+            },
+            {
+              "usage_date": "2025-08-23",
+              "genai_tokens": 991,
+              "genai_cost_usd": 2.5319,
+              "cost_per_1k_tokens_usd": 2.554894
+            },
+            {
+              "usage_date": "2025-08-22",
+              "genai_tokens": 2389,
+              "genai_cost_usd": 34.3109,
+              "cost_per_1k_tokens_usd": 14.362034
+            },
+            {
+              "usage_date": "2025-08-21",
+              "genai_tokens": 7424,
+              "genai_cost_usd": 96.4327,
+              "cost_per_1k_tokens_usd": 12.989318
+            },
+            {
+              "usage_date": "2025-08-20",
+              "genai_tokens": 3255,
+              "genai_cost_usd": 58.5554,
+              "cost_per_1k_tokens_usd": 17.98937
+            },
+            {
+              "usage_date": "2025-08-19",
+              "genai_tokens": 830,
+              "genai_cost_usd": 12.8429,
+              "cost_per_1k_tokens_usd": 15.473373
+            },
+            {
+              "usage_date": "2025-08-18",
+              "genai_tokens": 3752,
+              "genai_cost_usd": 30.663,
+              "cost_per_1k_tokens_usd": 8.172441
+            }
+          ]
+        },
+        {
+          "name": "Consulta 6 (apoyo): anomalías de costo de la organización",
+          "cql": "SELECT usage_date, service, daily_cost_usd, cost_median_org_service, cost_robust_z, cost_vs_median, direction\nFROM cloud_analytics.cost_anomaly_mart\nWHERE org_id = :org_id",
+          "params": {
+            "org_id": "org_pbhsahxt"
+          },
+          "rows": [
+            {
+              "usage_date": "2025-08-21",
+              "service": "genai",
+              "daily_cost_usd": 96.4327,
+              "cost_median_org_service": 23.4376,
+              "cost_robust_z": 4.528,
+              "cost_vs_median": 4.11,
+              "direction": "alza"
+            },
+            {
+              "usage_date": "2025-08-10",
+              "service": "analytics",
+              "daily_cost_usd": 24.4113,
+              "cost_median_org_service": 8.8569,
+              "cost_robust_z": 5.394,
+              "cost_vs_median": 2.76,
+              "direction": "alza"
+            },
+            {
+              "usage_date": "2025-08-04",
+              "service": "analytics",
+              "daily_cost_usd": 26.2763,
+              "cost_median_org_service": 8.8569,
+              "cost_robust_z": 6.04,
+              "cost_vs_median": 2.97,
+              "direction": "alza"
+            },
+            {
+              "usage_date": "2025-07-18",
+              "service": "genai",
+              "daily_cost_usd": 96.1697,
+              "cost_median_org_service": 23.4376,
+              "cost_robust_z": 4.512,
+              "cost_vs_median": 4.1,
+              "direction": "alza"
+            },
+            {
+              "usage_date": "2025-07-09",
+              "service": "analytics",
+              "daily_cost_usd": 21.3571,
+              "cost_median_org_service": 8.8569,
+              "cost_robust_z": 4.334,
+              "cost_vs_median": 2.41,
+              "direction": "alza"
+            },
+            {
+              "usage_date": "2025-07-06",
+              "service": "compute",
+              "daily_cost_usd": 46.3282,
+              "cost_median_org_service": 14.977699999999999,
+              "cost_robust_z": 3.898,
+              "cost_vs_median": 3.09,
+              "direction": "alza"
+            }
+          ]
+        }
+      ],
+      "seconds": 5.2
+    }
+  },
+  "storage": [
+    {
+      "tabla": "bronze/customers_orgs",
+      "ruta": "datalake/bronze/customers_orgs",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 6.9,
+      "avg_file_kb": 6.9
+    },
+    {
+      "tabla": "bronze/users",
+      "ruta": "datalake/bronze/users",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 23.5,
+      "avg_file_kb": 23.5
+    },
+    {
+      "tabla": "bronze/billing_monthly",
+      "ruta": "datalake/bronze/billing_monthly",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 12.0,
+      "avg_file_kb": 12.0
+    },
+    {
+      "tabla": "bronze/resources",
+      "ruta": "datalake/bronze/resources",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 11.8,
+      "avg_file_kb": 11.8
+    },
+    {
+      "tabla": "bronze/usage_events",
+      "ruta": "datalake/bronze/usage_events",
+      "parquet_files": 1140,
+      "partitions": 60,
+      "size_kb": 8348.1,
+      "avg_file_kb": 7.3
+    },
+    {
+      "tabla": "silver/customers_orgs",
+      "ruta": "datalake/silver/customers_orgs",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 7.2,
+      "avg_file_kb": 7.2
+    },
+    {
+      "tabla": "silver/resources",
+      "ruta": "datalake/silver/resources",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 12.9,
+      "avg_file_kb": 12.9
+    },
+    {
+      "tabla": "silver/usage_events",
+      "ruta": "datalake/silver/usage_events",
+      "parquet_files": 60,
+      "partitions": 60,
+      "size_kb": 2708.5,
+      "avg_file_kb": 45.1
+    },
+    {
+      "tabla": "quarantine/usage_events",
+      "ruta": "datalake/quarantine/usage_events",
+      "parquet_files": 8,
+      "partitions": 2,
+      "size_kb": 188.8,
+      "avg_file_kb": 23.6
+    },
+    {
+      "tabla": "bronze/support_tickets",
+      "ruta": "datalake/bronze/support_tickets",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 18.8,
+      "avg_file_kb": 18.8
+    },
+    {
+      "tabla": "silver/billing_monthly",
+      "ruta": "datalake/silver/billing_monthly",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 22.9,
+      "avg_file_kb": 22.9
+    },
+    {
+      "tabla": "silver/support_tickets",
+      "ruta": "datalake/silver/support_tickets",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 22.4,
+      "avg_file_kb": 22.4
+    },
+    {
+      "tabla": "gold/org_daily_usage_by_service",
+      "ruta": "datalake/gold/org_daily_usage_by_service",
+      "parquet_files": 60,
+      "partitions": 60,
+      "size_kb": 868.9,
+      "avg_file_kb": 14.5
+    },
+    {
+      "tabla": "gold/revenue_by_org_month",
+      "ruta": "datalake/gold/revenue_by_org_month",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 12.6,
+      "avg_file_kb": 12.6
+    },
+    {
+      "tabla": "gold/tickets_by_org_date",
+      "ruta": "datalake/gold/tickets_by_org_date",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 7.9,
+      "avg_file_kb": 7.9
+    },
+    {
+      "tabla": "gold/tickets_by_severity_date",
+      "ruta": "datalake/gold/tickets_by_severity_date",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 5.7,
+      "avg_file_kb": 5.7
+    },
+    {
+      "tabla": "gold/genai_tokens_by_org_date",
+      "ruta": "datalake/gold/genai_tokens_by_org_date",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 23.3,
+      "avg_file_kb": 23.3
+    },
+    {
+      "tabla": "gold/cost_anomaly_mart",
+      "ruta": "datalake/gold/cost_anomaly_mart",
+      "parquet_files": 1,
+      "partitions": 1,
+      "size_kb": 10.7,
+      "avg_file_kb": 10.7
+    }
+  ]
+}

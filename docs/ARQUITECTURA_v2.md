@@ -1,27 +1,27 @@
-# Arquitectura v2 (implementada) · Patrón Lambda · 18/11/2026
+# Arquitectura v2 (implementada) · Patrón Lambda · 18/11/2026, actualizada 03/12/2026 (MVP final)
 
 Versión 2.0 de la arquitectura. Reemplaza al diagrama v1 de `docs/DISENO.md` (07/10/2026) y dibuja **solo lo que hoy corre** en el repositorio. Lo que todavía no está implementado figura en `docs/BACKLOG.md`, no en el diagrama.
 
 ```mermaid
 flowchart LR
     subgraph SRC["Landing · inmutable (CSV + JSONL)"]
-        CSV["customers_orgs · users<br/>billing_monthly · resources"]
+        CSV["customers_orgs · users · billing_monthly<br/>resources · support_tickets"]
         EVT["usage_events_stream<br/>120 JSONL"]
     end
 
     subgraph BRZ["Bronze · Parquet"]
-        BM[("4 maestros<br/>partición ingest_date")]
+        BM[("5 maestros<br/>partición ingest_date")]
         BE[("usage_events<br/>partición event_date")]
     end
 
     subgraph SLV["Silver · Parquet"]
-        SC[("customers_orgs<br/>resources")]
+        SC[("customers_orgs · resources<br/>billing_monthly (USD) · support_tickets")]
         SE[("usage_events<br/>partición usage_date")]
     end
     Q[("Quarantine<br/>partición rule_id")]
-    G[("Gold<br/>org_daily_usage_by_service<br/>partición usage_date")]
-    CAS[("Cassandra 4.1 local / AstraDB<br/>cloud_analytics.org_daily_usage_by_service")]
-    CQL["2 consultas CQL<br/>cql/02_queries.cql"]
+    G[("Gold · 6 marts<br/>org_daily_usage_by_service · cost_anomaly_mart<br/>revenue_by_org_month · tickets_by_org_date<br/>tickets_by_severity_date · genai_tokens_by_org_date")]
+    CAS[("Cassandra 4.1 local / AstraDB<br/>keyspace cloud_analytics · 5 tablas (una por consulta)")]
+    CQL["5 consultas obligatorias + 1 de apoyo<br/>cql/02_queries.cql"]
 
     CSV -->|"bronze_batch.py · spark.read.csv + esquema explícito<br/>dedupe clave natural · ingest_ts, source_file"| BM
     EVT -->|"bronze_stream.py · readStream JSONL + esquema explícito<br/>watermark 61 días · dropDuplicatesWithinWatermark(event_id)<br/>checkpoint · availableNow · maxFilesPerTrigger 5"| BE
@@ -30,6 +30,7 @@ flowchart LR
     BE -. "inválidos (Q0-Q3, Q6)" .-> Q
     SC -->|join| SE
     SE -->|"gold.py · groupBy org, día, servicio<br/>+ score MAD de anomalías"| G
+    SC -->|"gold.py · revenue USD, tickets"| G
     G -->|"serving.py · cassandra-driver (local / Astra)<br/>serving_astra_api.py · Data API HTTPS (Astra)<br/>upsert por PK"| CAS
     CAS --> CQL
 
@@ -38,6 +39,15 @@ flowchart LR
     GOV -.-> SLV
     GOV -.-> CAS
 ```
+
+## MVP final (03/12/2026): qué se agregó
+
+| Pieza | Dónde | Decisión |
+|---|---|---|
+| `support_tickets` como 5.º maestro en Bronze | `src/common/schemas.py`, `bronze_batch.py` | D18 |
+| Silver de facturación en USD y de tickets | `silver.py` (`conform_billing`, `conform_tickets`) | D4, D5, D21, D22 |
+| Marts de revenue, tickets, GenAI y anomalías | `gold.py` (`run_secondary_marts`) | D20, D23 |
+| 4 tablas Cassandra nuevas y consultas 3 a 6 | `cql/01_schema.cql`, `cql/02_queries.cql`, `serving.py`, `serving_astra_api.py` | D7, D20, D24 |
 
 ## Cambios respecto de v1 (y por qué)
 

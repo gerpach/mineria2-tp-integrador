@@ -11,7 +11,7 @@ def new_run_id() -> str:
 
 
 def setup_logging(run_id: str, log_dir: Path | None = None) -> logging.Logger:
-    log_dir = log_dir or ROOT / "evidence" / "entrega2" / "logs"
+    log_dir = log_dir or ROOT / "evidence" / "final" / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     fmt = logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s")
     root = logging.getLogger("tp")

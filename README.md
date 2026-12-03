@@ -2,7 +2,7 @@
 
 Pipeline ETL + Streaming + Serving para un proveedor de nube: PySpark, Structured Streaming, Parquet y Cassandra/AstraDB. Dominios: **FinOps, Soporte y Producto/Usage**.
 
-> **Estado: Segunda entrega (18/11/2026) — implementación técnica.** Pipeline ejecutable Landing → Bronze → Silver → Gold → Cassandra, probado con los 120 archivos de eventos. La Primera entrega (diseño) sigue en `docs/DISENO.md`.
+> **Estado: MVP final (09/12/2026).** Pipeline ejecutable Landing → Bronze → Silver → Gold → Cassandra con los marts de FinOps, Soporte y GenAI y las **5 consultas obligatorias** respondidas desde Cassandra. La Primera entrega (diseño) sigue en `docs/DISENO.md`; la Segunda, en `evidence/entrega2/`.
 
 ## Documentación
 | Documento | Contenido |
@@ -10,11 +10,12 @@ Pipeline ETL + Streaming + Serving para un proveedor de nube: PySpark, Structure
 | [docs/ARQUITECTURA_v2.md](docs/ARQUITECTURA_v2.md) | **Arquitectura implementada (v2)**, cambios respecto de v1, correspondencia con el código |
 | [docs/PLAN_CORRECCIONES.md](docs/PLAN_CORRECCIONES.md) | Feedback de E1 y cómo se corrigió |
 | [docs/GOBIERNO.md](docs/GOBIERNO.md) | Controles de calidad, metadatos, linaje, seguridad, responsabilidades |
-| [docs/BACKLOG.md](docs/BACKLOG.md) | Backlog priorizado para el MVP final |
+| [docs/BACKLOG.md](docs/BACKLOG.md) | Backlog del MVP final y su estado |
 | [docs/DISENO.md](docs/DISENO.md) | Documento de diseño de la Primera entrega (v1) |
 | [docs/diccionario_datos.md](docs/diccionario_datos.md) | Diccionario de datos: Landing, Bronze, Silver, Gold, Cassandra |
-| [DECISIONS.md](DECISIONS.md) | Registro de decisiones (D1–D18) |
-| [evidence/entrega2/](evidence/entrega2/) | Evidencias de ejecución de E2 (ver tabla abajo) |
+| [DECISIONS.md](DECISIONS.md) | Registro de decisiones (D1–D24) |
+| [evidence/final/](evidence/final/) | Evidencias del MVP final (ver tabla abajo) |
+| [evidence/entrega2/](evidence/entrega2/) | Evidencias de ejecución de E2 |
 
 ## Equipo
 | Integrante | Rol principal | Rol de apoyo |
@@ -35,7 +36,7 @@ src/jobs/    bronze_batch · bronze_stream · silver · gold · serving
 src/pipeline.py        orquestador (todas las etapas, --steps, --skip, --reset)
 src/experiments/       experimentos de dedup/late data e idempotencia
 src/exploration/       scripts de perfilado de E1 (solo lectura)
-cql/         01_schema.cql (keyspace y tabla) · 02_queries.cql (2 consultas)
+cql/         01_schema.cql (keyspace y 5 tablas) · 02_queries.cql (5 consultas obligatorias + 1 de apoyo)
 tests/       pytest (config, calidad, streaming, anomalías, Gold, reset)
 infra/       docker-compose.yml con Cassandra 4.1 local
 notebooks/   entrega2_colab.ipynb (correr todo en Google Colab)
@@ -79,7 +80,7 @@ python -m src.pipeline --skip serving
 # AstraDB cuando la red bloquea el puerto CQL (usa la Data API por HTTPS; ASTRA_TOKEN y ASTRA_DB_ID en .env):
 python -m src.pipeline --skip serving && python -m src.jobs.serving_astra_api
 ```
-Cada corrida escribe el log `evidence/entrega2/logs/pipeline_<run_id>.log`, `evidence/entrega2/run_summary.md` (rutas, archivos, tamaños, conteos) y `evidence/entrega2/cassandra_queries.md`.
+Cada corrida escribe el log `evidence/final/logs/pipeline_<run_id>.log`, `evidence/final/run_summary.md` (rutas, archivos, tamaños, conteos) y `evidence/final/cassandra_queries.md` (las 6 consultas con resultados).
 
 ### 4. Experimentos e idempotencia
 ```bash
@@ -89,7 +90,7 @@ python -m src.experiments.idempotencia        # re-ejecuta todo y compara conteo
 
 ### 5. Tests
 ```bash
-python -m pytest -q          # 16 tests, ~20 s, no necesitan Cassandra ni los datos completos
+python -m pytest -q          # 20 tests, ~30 s, no necesitan Cassandra ni los datos completos
 ```
 
 ### 6. Limpieza / reinicio
@@ -115,6 +116,20 @@ docker compose -f infra/docker-compose.yml down    # baja Cassandra
 - `NoHostAvailable` en serving: Cassandra todavía está arrancando; esperar y reintentar, o usar `--skip serving`.
 - Se cambió el watermark o los archivos de entrada y el streaming "no lee nada": el checkpoint recuerda lo procesado; correr `--reset`.
 - `java.lang.UnsupportedClassVersionError` / errores de Java: usar Java 17.
+
+## Evidencias del MVP final
+
+> Generadas el 03/12 con 94 de los 120 archivos de eventos (33 840 eventos). **Antes de entregar, regenerar con los 120** (Quickstart 3.b + `python -m src.experiments.idempotencia`); los marts de revenue y tickets no dependen de los eventos.
+
+| Archivo | Qué muestra |
+|---|---|
+| [run_summary.md](evidence/final/run_summary.md) | Rutas, archivos, tamaños y conteos por capa, incluidos los 6 marts Gold |
+| [cassandra_queries.md](evidence/final/cassandra_queries.md) | CQL, parámetros y resultados de las **5 consultas obligatorias** (+ anomalías) desde Cassandra |
+| [idempotencia.md](evidence/final/idempotencia.md) | Re-ejecución completa: diferencia 0 en todas las capas y en las 5 tablas de Cassandra |
+| [quarantine_muestras.md](evidence/final/quarantine_muestras.md), [anomalias.md](evidence/final/anomalias.md), [experimentos.md](evidence/final/experimentos.md) | Calidad, componente analítico y dedup/late data |
+| [logs/](evidence/final/logs/) | Logs de las corridas |
+
+Gold del MVP final: `org_daily_usage_by_service`, `cost_anomaly_mart`, `revenue_by_org_month` (FinOps), `tickets_by_org_date` y `tickets_by_severity_date` (Soporte), `genai_tokens_by_org_date` (GenAI). Correspondencia con la consigna 7.3 y 7.4 en `docs/diccionario_datos.md`.
 
 ## Evidencias de la Segunda entrega (120 archivos, 43 200 eventos)
 | Archivo | Qué muestra |

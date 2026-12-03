@@ -1,4 +1,4 @@
-# Gobierno preliminar (Entrega 2)
+# Gobierno (Entrega 2, actualizado para el MVP final)
 
 ## Controles de calidad implementados
 
@@ -14,6 +14,11 @@
 | Q9 `genai_tokens` solo en genai v2 | Silver | `flag_genai_tokens_out_of_rule` | 0 |
 | NPS fuera de [-100, 100] | Silver `customers_orgs` | NULL + `flag_nps_out_of_range` | 1 |
 | Grano único del mart | Gold | conteo de claves en cada corrida | 11 050 = 11 050 |
+| `credits` nulo (D4) | Silver `billing_monthly` | 0 + `flag_credits_null` | 137 de 240 facturas |
+| `subtotal` negativo (D5) | Silver `billing_monthly` | se conserva + `flag_negative_subtotal` | 13 |
+| `exchange_rate_to_usd` nulo o ≤ 0 | Silver `billing_monthly` | `flag_fx_missing` | 0 |
+| `csat` fuera de [1, 5] (D22) | Silver `support_tickets` | NULL + `flag_csat_out_of_range` | 40 |
+| `resolved_at` < `created_at` | Silver `support_tickets` | `flag_resolved_before_created` | 0 |
 
 Muestras de quarantine en `evidence/entrega2/quarantine_muestras.md`. Las reglas están cubiertas por `tests/test_quality.py`.
 
@@ -27,7 +32,9 @@ Muestras de quarantine en `evidence/entrega2/quarantine_muestras.md`. Las reglas
 | `silver_run_id`, `quarantine_run_id`, `gold_run_id` | Silver, Quarantine, Gold, Cassandra | corrida que generó cada capa |
 | `quarantine_reasons`, `rule_id` | Quarantine | todas las reglas incumplidas y la principal |
 
-Linaje de punta a punta: `landing/usage_events_stream/events_part_XXXX.jsonl` → `bronze/usage_events` (source_file, pipeline_run_id) → `silver/usage_events` (silver_run_id) → `gold/org_daily_usage_by_service` (gold_run_id) → Cassandra (`gold_run_id`). Cada corrida deja su log en `evidence/entrega2/logs/pipeline_<run_id>.log` y un resumen JSON `run_<run_id>.json`.
+Linaje de los marts del MVP final: `billing_monthly.csv` → `bronze/billing_monthly` → `silver/billing_monthly` → `gold/revenue_by_org_month` → Cassandra; `support_tickets.csv` → `bronze/support_tickets` → `silver/support_tickets` → `gold/tickets_by_org_date` y `gold/tickets_by_severity_date` → Cassandra; `gold/org_daily_usage_by_service` → `gold/genai_tokens_by_org_date` y `gold/cost_anomaly_mart` → Cassandra. Todos llevan `gold_run_id`.
+
+Linaje de punta a punta (eventos): `landing/usage_events_stream/events_part_XXXX.jsonl` → `bronze/usage_events` (source_file, pipeline_run_id) → `silver/usage_events` (silver_run_id) → `gold/org_daily_usage_by_service` (gold_run_id) → Cassandra (`gold_run_id`). Cada corrida deja su log en `evidence/final/logs/pipeline_<run_id>.log` y un resumen JSON `run_<run_id>.json`.
 
 ## Seguridad y acceso
 

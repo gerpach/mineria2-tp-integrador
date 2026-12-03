@@ -41,6 +41,43 @@ def conform_resources(df: DataFrame) -> DataFrame:
     return out.withColumn("tags", F.from_json("tags_json", "array<string>"))
 
 
+def conform_billing(df: DataFrame) -> DataFrame:
+    """Facturación mensual normalizada a USD (D4, D5).
+    - D4: `credits` nulo = 0 con `flag_credits_null` (57 % nulos; descartar perdería facturación).
+    - D5: `subtotal` negativo se conserva con `flag_negative_subtotal` (posible nota de crédito).
+    - FX: `exchange_rate_to_usd` multiplica el importe en moneda original (ARS ~0,0015, EUR ~1,1, USD ~1)."""
+    out = df.drop("_corrupt_record")
+    for c in ("invoice_id", "org_id"):
+        out = out.withColumn(c, F.lower(F.trim(F.col(c))))
+    out = out.withColumn("currency", F.upper(F.trim(F.col("currency"))))
+    rate = F.col("exchange_rate_to_usd")
+    credits = F.coalesce(F.col("credits"), F.lit(0.0))
+    return (out.withColumn("flag_credits_null", F.col("credits").isNull())
+               .withColumn("flag_negative_subtotal", F.coalesce(F.col("subtotal") < 0, F.lit(False)))
+               .withColumn("flag_fx_missing", rate.isNull() | (rate <= 0))
+               .withColumn("credits", credits)
+               .withColumn("subtotal_usd", F.round(F.col("subtotal") * rate, 4))
+               .withColumn("credits_usd", F.round(credits * rate, 4))
+               .withColumn("taxes_usd", F.round(F.col("taxes") * rate, 4))
+               .withColumn("net_revenue_usd", F.round((F.col("subtotal") - credits) * rate, 4))
+               .withColumn("total_billed_usd", F.round((F.col("subtotal") - credits + F.col("taxes")) * rate, 4)))
+
+
+def conform_tickets(df: DataFrame) -> DataFrame:
+    """Tickets de soporte: texto normalizado, CSAT fuera de [1, 5] -> NULL + flag (perfil E1: aparecen 0 y 7),
+    `resolved_at` anterior a `created_at` -> flag, horas de resolución."""
+    out = df.drop("_corrupt_record")
+    for c in ("ticket_id", "org_id", "category", "severity"):
+        out = out.withColumn(c, F.lower(F.trim(F.col(c))))
+    bad_csat = (F.col("csat") < 1) | (F.col("csat") > 5)
+    return (out.withColumn("flag_csat_out_of_range", F.coalesce(bad_csat, F.lit(False)))
+               .withColumn("csat", F.when(bad_csat, None).otherwise(F.col("csat")))
+               .withColumn("flag_resolved_before_created", F.coalesce(F.col("resolved_at") < F.col("created_at"), F.lit(False)))
+               .withColumn("is_open", F.col("resolved_at").isNull())
+               .withColumn("resolution_days", F.datediff("resolved_at", "created_at"))
+               .withColumn("ticket_date", F.col("created_at")))
+
+
 def build_silver_events(events: DataFrame, customers: DataFrame, resources: DataFrame, cfg: dict):
     q = cfg["quality"]
     ev = dedupe_by_event_id(normalize_events(events))
@@ -58,6 +95,19 @@ def run(spark: SparkSession, cfg: dict, run_id: str) -> dict:
     resources = conform_resources(latest_snapshot(spark, lake_path(cfg, "bronze", "resources")))
     maybe_coalesce(customers, cfg).write.mode("overwrite").parquet(lake_path(cfg, "silver", "customers_orgs"))
     maybe_coalesce(resources, cfg).write.mode("overwrite").parquet(lake_path(cfg, "silver", "resources"))
+    billing = conform_billing(latest_snapshot(spark, lake_path(cfg, "bronze", "billing_monthly")))
+    tickets = conform_tickets(latest_snapshot(spark, lake_path(cfg, "bronze", "support_tickets")))
+    maybe_coalesce(billing, cfg).write.mode("overwrite").parquet(lake_path(cfg, "silver", "billing_monthly"))
+    maybe_coalesce(tickets, cfg).write.mode("overwrite").parquet(lake_path(cfg, "silver", "support_tickets"))
+    b = spark.read.parquet(lake_path(cfg, "silver", "billing_monthly"))
+    t = spark.read.parquet(lake_path(cfg, "silver", "support_tickets"))
+    masters = {
+        "billing_monthly": {"rows": b.count(), **b.agg(*[F.sum(F.col(c).cast("int")).alias(c) for c in (
+            "flag_credits_null", "flag_negative_subtotal", "flag_fx_missing")]).first().asDict()},
+        "support_tickets": {"rows": t.count(), **t.agg(*[F.sum(F.col(c).cast("int")).alias(c) for c in (
+            "flag_csat_out_of_range", "flag_resolved_before_created", "is_open")]).first().asDict()},
+    }
+    log.info("silver maestros: %s", masters)
 
     bronze_events = spark.read.parquet(lake_path(cfg, "bronze", "usage_events"))
     n_bronze = bronze_events.count()
@@ -88,6 +138,7 @@ def run(spark: SparkSession, cfg: dict, run_id: str) -> dict:
             "flag_genai_tokens_out_of_rule")]).first().asDict(),
         "schema_versions": {r["schema_version"]: r["count"] for r in s.groupBy("schema_version").count().collect()},
         "path": rel(out_silver), "quarantine_path": rel(out_q),
+        "masters": masters,
     }
     write_quarantine_samples(qq, stats)
     log.info("silver/usage_events=%d quarantine=%d por regla=%s duplicados=%d",

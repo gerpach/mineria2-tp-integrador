@@ -1,0 +1,52 @@
+2026-12-03 19:41:41,431 INFO [tp] run_id=20261203T194141Z landing=datalake/landing lake=datalake
+2026-12-03 19:41:44,125 INFO [tp] === etapa bronze_batch ===
+2026-12-03 19:41:49,510 INFO [tp.bronze_batch] bronze/customers_orgs: landing=80 corruptas=0 bronze=80
+2026-12-03 19:41:50,562 INFO [tp.bronze_batch] bronze/users: landing=800 corruptas=0 bronze=800
+2026-12-03 19:41:51,383 INFO [tp.bronze_batch] bronze/billing_monthly: landing=240 corruptas=0 bronze=240
+2026-12-03 19:41:52,155 INFO [tp.bronze_batch] bronze/resources: landing=400 corruptas=0 bronze=400
+2026-12-03 19:41:52,938 INFO [tp.bronze_batch] bronze/support_tickets: landing=1000 corruptas=0 bronze=1000
+2026-12-03 19:41:52,939 INFO [tp] === etapa bronze_stream ===
+2026-12-03 19:41:52,939 INFO [tp.bronze_stream] streaming desde datalake/landing/usage_events_stream | watermark=61 days | maxFilesPerTrigger=5
+2026-12-03 19:42:18,737 INFO [tp.bronze_stream] micro-lote {"batch_id": 0, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 1800, "watermark": "1970-01-01T00:00:00.000Z"}
+2026-12-03 19:42:18,737 INFO [tp.bronze_stream] micro-lote {"batch_id": 1, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 3600, "watermark": "2025-07-01T23:51:00.000Z"}
+2026-12-03 19:42:18,737 INFO [tp.bronze_stream] micro-lote {"batch_id": 2, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 5400, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,737 INFO [tp.bronze_stream] micro-lote {"batch_id": 3, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 7200, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,737 INFO [tp.bronze_stream] micro-lote {"batch_id": 4, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 9000, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 5, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 10800, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 6, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 12600, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 7, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 14400, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 8, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 16200, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 9, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 18000, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 10, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 19800, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 11, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 21600, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 12, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 23400, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 13, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 25200, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 14, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 27000, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 15, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 28800, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 16, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 30600, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 17, "input_rows": 1800, "rows_dropped_by_watermark": 0, "state_rows": 32400, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:18,738 INFO [tp.bronze_stream] micro-lote {"batch_id": 18, "input_rows": 1440, "rows_dropped_by_watermark": 0, "state_rows": 33840, "watermark": "2025-07-01T23:56:00.000Z"}
+2026-12-03 19:42:19,936 INFO [tp.bronze_stream] bronze/usage_events: leídas en esta corrida=33840 micro-lotes=19 total en bronze=33840
+2026-12-03 19:42:19,936 INFO [tp] === etapa silver ===
+2026-12-03 19:42:22,177 INFO [tp.silver] silver maestros: {'billing_monthly': {'rows': 240, 'flag_credits_null': 137, 'flag_negative_subtotal': 13, 'flag_fx_missing': 0}, 'support_tickets': {'rows': 1000, 'flag_csat_out_of_range': 40, 'flag_resolved_before_created': 0, 'is_open': 240}}
+2026-12-03 19:42:35,373 INFO [tp.silver] silver/usage_events=32062 quarantine=1778 por regla={'Q3_unit_null_with_value': 1609, 'Q2_cost_below_min': 169} duplicados=0
+2026-12-03 19:42:35,373 INFO [tp] === etapa gold ===
+2026-12-03 19:42:38,730 INFO [tp.gold] gold/org_daily_usage_by_service filas=10907 claves únicas=10907 anomalías=168
+2026-12-03 19:42:40,039 INFO [tp.gold] gold/revenue_by_org_month filas=240
+2026-12-03 19:42:40,349 INFO [tp.gold] gold/tickets_by_org_date filas=984
+2026-12-03 19:42:40,752 INFO [tp.gold] gold/tickets_by_severity_date filas=364
+2026-12-03 19:42:41,129 INFO [tp.gold] gold/genai_tokens_by_org_date filas=1108
+2026-12-03 19:42:41,531 INFO [tp.gold] gold/cost_anomaly_mart filas=168
+2026-12-03 19:42:41,645 INFO [tp] === etapa serving ===
+2026-12-03 19:42:44,845 INFO [tp.serving] cassandra cloud_analytics.org_daily_usage_by_service: antes=0 cargadas=10907 después=10907
+2026-12-03 19:42:45,131 INFO [tp.serving] cassandra cloud_analytics.tickets_by_severity_date: antes=0 cargadas=364 después=364
+2026-12-03 19:42:45,327 INFO [tp.serving] cassandra cloud_analytics.revenue_by_org_month: antes=0 cargadas=240 después=240
+2026-12-03 19:42:45,587 INFO [tp.serving] cassandra cloud_analytics.genai_tokens_by_org_date: antes=0 cargadas=1108 después=1108
+2026-12-03 19:42:45,778 INFO [tp.serving] cassandra cloud_analytics.cost_anomaly_mart: antes=0 cargadas=168 después=168
+2026-12-03 19:42:46,871 INFO [tp.serving] Consulta 1: costos y requests diarios por org y servicio en un rango -> 7 filas
+2026-12-03 19:42:46,879 INFO [tp.serving] Consulta 2: Top-N servicios por costo, últimos 14 días -> 6 filas
+2026-12-03 19:42:46,882 INFO [tp.serving] Consulta 3: tickets críticos y tasa de SLA breach por día, últimos 30 días -> 15 filas
+2026-12-03 19:42:46,884 INFO [tp.serving] Consulta 4: revenue mensual con créditos e impuestos, en USD -> 3 filas
+2026-12-03 19:42:46,886 INFO [tp.serving] Consulta 5: tokens GenAI y costo estimado por día -> 14 filas
+2026-12-03 19:42:46,888 INFO [tp.serving] Consulta 6 (apoyo): anomalías de costo de la organización -> 6 filas
+2026-12-03 19:42:46,909 INFO [tp] OK run_id=20261203T194141Z

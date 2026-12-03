@@ -26,12 +26,17 @@ RESOURCES = _s(("resource_id", StringType()), ("org_id", StringType()), ("servic
                ("region", StringType()), ("created_at", DateType()), ("state", StringType()),
                ("tags_json", StringType()))
 
+SUPPORT_TICKETS = _s(("ticket_id", StringType()), ("org_id", StringType()), ("category", StringType()),
+                     ("severity", StringType()), ("created_at", DateType()), ("resolved_at", DateType()),
+                     ("csat", DoubleType()), ("sla_breached", BooleanType()))
+
 # Maestros que van a Bronze batch: archivo -> (esquema, clave natural)
 MASTERS = {
     "customers_orgs": (CUSTOMERS_ORGS, ["org_id"]),
     "users": (USERS, ["user_id"]),
     "billing_monthly": (BILLING_MONTHLY, ["invoice_id"]),
     "resources": (RESOURCES, ["resource_id"]),
+    "support_tickets": (SUPPORT_TICKETS, ["ticket_id"]),   # MVP final: dominio Soporte
 }
 
 # Unión de v1 y v2: en v1 carbon_kg y genai_tokens no existen y quedan NULL.
